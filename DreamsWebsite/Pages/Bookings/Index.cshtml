@@ -1,0 +1,56 @@
+﻿@page
+@using DreamsWebsite.Models
+@model DreamsWebsite.Pages.Bookings.IndexModel
+@inject DreamsWebsite.Services.BookingService BookingService
+
+<h1>Bookings</h1>
+
+<form method="get" class="mb-2">
+    <input type="text" name="roomType" placeholder="Room Type" value="@Model.FilterRoomType" />
+    <select name="status">
+        <option value="">All Statuses</option>
+        @foreach (var s in Enum.GetValues<BookingStatus>())
+        {
+            var selected = Model.FilterStatus == s.ToString();
+
+            <option value="@s" selected="@(selected)">
+                @s
+            </option>
+        }
+    </select>
+    <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+    <a asp-page="Index" class="btn btn-secondary btn-sm">Reset</a>
+</form>
+
+<a class="btn btn-success mb-2" asp-page="Create">Add Booking</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Guest</th>
+            <th>Room Type</th>
+            <th>Status</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Total Nights</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach(var b in Model.Bookings)
+{
+    <tr>
+        <td>@b.GuestName</td>
+        <td>@b.RoomType</td>
+        <td>@b.Status</td>
+        <td>@b.CheckInDate.ToShortDateString()</td>
+        <td>@b.CheckOutDate.ToShortDateString()</td>
+        <td>@b.TotalNights</td>
+        <td>
+            <a class="btn btn-secondary btn-sm" asp-page="Edit" asp-route-id="@b.Id">Edit</a>
+            <a class="btn btn-danger btn-sm" asp-page="Delete" asp-route-id="@b.Id">Delete</a>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>
